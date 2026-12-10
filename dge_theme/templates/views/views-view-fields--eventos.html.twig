@@ -100,6 +100,21 @@
             
             {% include directory ~ '/templates/views/dge-custom-field.html.twig' with params %}
           </div>
+          
+          <div class="flex-display flex-column">
+            {% set sector_render = fields.field_bio_sector.content|render %}
+            {% if sector_render %}
+              <div class="flex-display flex-center mb-2">
+                <!-- Categoria / Sectores -->
+                {% set params = {
+                categoria: fields.field_bio_sector
+                }
+                %}
+
+                {% include directory ~ '/templates/views/dge-custom-field-categoria.html.twig' with params %}
+          </div>
+        {% endif %}
+      </div>
         </a>
         <a href="{{ node_url }}">
           <div class="flex-display flex-center mb-2">
